@@ -1,31 +1,41 @@
-# Doctor Who UI Theme Plugin
+# Doctor Who Theme
 
-A light & dark UI theme plugin featuring WCAG-verified TARDIS-blue & parchment palettes paired with a pure SVG+CSS animated bottom wallpaper strip of the TARDIS, all incarnations of the Doctor, K9 & Sarah Jane Smith (with the Fourth Doctor's scarf), Bessie, the Master (with three disguised TARDISes), Missy, Davros, and classic & modern Doctor Who monsters.
+A Doctor Who light and dark theme plugin for Antigravity, complete with a pure SVG+CSS animated TARDIS strip along the bottom of the chat column.
 
-## What's Included
+Dark mode leans into deep TARDIS-blue (`#0b1426`) with warm gold strings and cyan accents; light mode swaps to warm parchment (`#f5f2ea`) with ink-blue highlights. Both palettes are checked against WCAG contrast thresholds so code and UI text stay comfortable to read.
 
-- **`themes/doctor-who-dark.json`** — Deep TARDIS-night dark theme (`#0b1426` background, `#e6ebf5` foreground, warm gold strings & cyan functions).
-- **`themes/doctor-who-light.json`** — Warm parchment light theme (`#f5f2ea` background, `#14213d` foreground, TARDIS-blue accents).
-- **`assets/tardis-strip-{dark,light}.svg`** — Self-contained animated SVG wallpapers (zero JavaScript, zero external references, responsive across any chat column width).
-- **`tools/`** — Stdlib-only Python generator (`tools/generate.py`), jointed character rig (`tools/rig.py`), and modular sprite library (`tools/sprites/*.py`).
+## Who drops by
 
-## Installing & Applying
+Every 17 seconds the TARDIS materialises on the left or right edge of the column for a short cameo. Everything runs on plain CSS animations inside the SVG (no JavaScript, no external assets), looping through 34 visits across any column width:
 
-1. Place this directory at `~/.gemini/config/plugins/doctor-who/`.
-2. Restart or reload the app if the plugin list is cached.
-3. Open **Settings → Appearance → Theme** and select **Doctor Who** (automatically uses the dark or light variant matching your appearance mode).
-4. **Reverting to Default**: Open **Settings → Appearance → Theme** and select **Default** (or disable/remove the `doctor-who` plugin directory).
+- **All the Doctors** — Hartnell tapping his cane, Troughton on his recorder, Pertwee driving off in Bessie (`WHO 1`), Tom Baker tossing a jelly baby, Davison leaning out from behind the door to tip his panama hat, Colin Baker admiring himself in a mirror, McCoy twirling his umbrella, McGann with his pocket watch, Hurt hesitating over the Moment, Eccleston with a banana, Tennant in 3D glasses, Matt Smith fiddling with his fez, Capaldi playing a guitar riff, Whittaker crouching with sonic sparks, Tennant's Fourteenth projecting a hard-light shield, Gatwa's Fifteenth grooving to music, and Jo Martin's Fugitive Doctor sweeping a blaster rifle.
+- **Companions** — K9 rolling out trailing the Fourth Doctor's scarf while Sarah Jane Smith walks over to meet him before they head back inside.
+- **Monsters & Masters** — Daleks with swiveling domes, Davros and his Dalek escort, Cybermen, Sontarans, Silurians, a quantum-locked Weeping Angel, Ice Warriors, red-eyed Ood, Vashta Nerada (complete with two shadows and a skull visor flash), Missy floating down under her umbrella, bouncing Adipose, the Silence with tally marks, a morphing Zygon, and the Master (both Delgado and Ainley) showing up across the column in a disguised ionic column, grandfather clock, or iron maiden.
 
-## Regenerating Themes & SVGs
+## Installing
 
-Requires Python 3 (standard library only, no third-party packages):
+Clone the repo straight into your Antigravity plugins folder:
+
+```bash
+git clone https://github.com/devicenul/doctor-who-agy-theme.git ~/.gemini/config/plugins/doctor-who
+```
+
+Reload or restart Antigravity if it's already open, then go to **Settings → Appearance → Theme** and pick **Doctor Who**. It follows your dark or light appearance mode automatically.
+
+To switch back at any time, select **Default** in the theme picker (or remove `~/.gemini/config/plugins/doctor-who`).
+
+## Tweaking & regenerating
+
+Both the theme JSON files (`themes/`) and the animated SVGs (`assets/`) are generated from Python using only the standard library — no dependencies to install.
+
+- `tools/sprites/*.py` — individual character, monster, and prop modules (local coordinates, jointed limbs, dark/light palettes)
+- `tools/rig.py` — jointed walk-cycle and pose keyframe compiler
+- `tools/generate.py` — puts the visit sequence together, runs the WCAG contrast check, and minifies/deduplicates the SVGs
+
+After editing colours, sprites, or the visit order in `SEQ`, rebuild everything with:
 
 ```bash
 python3 -B tools/generate.py
 ```
 
-The generator writes both theme JSON files and both minified SVG wallpaper strips, prints a full WCAG contrast audit for dark and light palettes, and reports exact SVG byte sizes (with and without stretch visits). Optional CLI flags:
-
-- `python3 -B tools/generate.py --mode=auto` (default: includes stretch visits if both SVGs stay under 400 KiB)
-- `python3 -B tools/generate.py --mode=core` (32 core visits only)
-- `python3 -B tools/generate.py --mode=stretch` (all 34 visits including The Silence & Zygons)
+By default it ships all 34 visits (`--mode=auto`) as long as both SVGs stay under 400 KiB. You can also pass `--mode=core` (32 visits, skipping the Silence and Zygon) or `--mode=stretch` (all 34).
