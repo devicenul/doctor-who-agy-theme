@@ -14,7 +14,7 @@ Every 17 seconds the TARDIS materialises on the left or right edge of the column
 
 ## Installing
 
-Clone the repo straight into your Antigravity plugins folder:
+Download the pre-built `doctor-who-theme.zip` from the [Releases](https://github.com/devicenul/doctor-who-agy-theme/releases) page and unzip it into `~/.gemini/config/plugins/`, or clone the repo straight into your plugins folder:
 
 ```bash
 git clone https://github.com/devicenul/doctor-who-agy-theme.git ~/.gemini/config/plugins/doctor-who
