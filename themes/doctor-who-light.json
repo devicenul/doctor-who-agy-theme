@@ -1,0 +1,38 @@
+{
+  "label": "Doctor Who",
+  "mode": "light",
+  "seeds": {
+    "background": "#f5f2ea",
+    "foreground": "#14213d",
+    "primary": "#123f8f",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#7a4f00",
+    "sidebar": "#ebe5d6",
+    "card": "#fffdf7",
+    "homeGlow": "#5e9cff40",
+    "border": "#123f8f22",
+    "cardBorder": "#123f8f2e",
+    "link": "#1d4fb0",
+    "success": "#1e7a44",
+    "warning": "#8a5a00",
+    "error": "#b3261e"
+  },
+  "syntax": {
+    "comment": "#6b7489",
+    "keyword": "#123f8f",
+    "string": "#7a4f00",
+    "function": "#0f6a8f",
+    "builtin": "#0f6a8f",
+    "className": "#6a3fb5",
+    "number": "#a8461a",
+    "tag": "#b3261e",
+    "attrValue": "#1e7a44"
+  },
+  "wallpapers": {
+    "chatColumn": {
+      "src": "assets/tardis-strip-light.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}
